@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Kigali Tech Store"
+version = "1.0.0"
+id = "artifacts/kigali-tech-store"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19617
+
+[services.development]
+run = "pnpm --filter @workspace/kigali-tech-store run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/kigali-tech-store", "run", "build" ]
+publicDir = "artifacts/kigali-tech-store/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19617"
+BASE_PATH = "/"

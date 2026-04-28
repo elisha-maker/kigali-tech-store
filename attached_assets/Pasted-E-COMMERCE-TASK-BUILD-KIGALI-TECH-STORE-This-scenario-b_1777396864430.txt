@@ -1,0 +1,169 @@
+E-COMMERCE TASK: BUILD "KIGALI TECH STORE"
+
+This scenario-based assignment challenges you to create a full-featured e-
+commerce SPA for "Kigali Tech Store," a fictional online shop selling gadgets and
+
+electronics in Kigali, Rwanda. Target local customers with features like dynamic
+product catalogs from a mock API, shopping cart, wishlist, user authentication,
+Vue Router navigation, and Stripe payment integration ideal for practicing Vue
+3, state management, and real-world app architecture.
+Scenario
+You are the lead developer for Kigali Tech Store, a startup launching an online
+platform for affordable tech products like smartphones, laptops, and
+accessories. Customers browse categories, add items to cart or wishlist, manage
+profiles, and complete purchases securely. Use Fake Store API
+(https://fakestoreapi.com) for products, localStorage/Pinia for persistence, and
+Stripe test mode for payments. Make it responsive with Tailwind CSS or
+Bootstrap, Kigali-themed (e.g., colors inspired by Rwanda flag).
+Requirements
+• Vue 3 Setup: Use Vite for project creation (npm create vue@latest). Install
+dependencies: vue-router@4, pinia, axios, @stripe/stripe-js, Tailwind CSS
+or any other CSS framework you prefer.
+• State Management: Use Pinia stores for cart (add/remove/update
+quantity, total calc), wishlist (toggle items), auth (login/logout, persist
+token), products (fetch/filter).
+
+• Responsive UI: Header with nav/search/logo, footer, product cards with
+images/prices/ratings/reviews mock data.
+• Accessibility: ARIA labels, keyboard nav, loading spinners, error toasts
+(use VueUse or custom).
+• Performance: Lazy-load routes/components, image optimization, virtual
+scrolling for product lists if >50 items.
+• Deployment: Host on Netlify/Vercel with GitHub repo; include README
+with setup, API keys placeholder, screenshots.
+Core Features with Routes
+Implement these pages using Vue Router (nested routes, guards, params). Use
+<RouterLink>, useRoute(), useRouter().
+Route Description Key Components/Logic
+/ (Home) Hero banner, featured
+products slider,
+categories grid.
+
+Fetch top products,
+carousel lib (Swiper.js
+optional).
+
+/products (Nested:
+/products/:category?,
+/products/:id)
+
+Product grid/list, filters
+(price/category/search),
+detail page with
+
+gallery/add-to-
+cart/wishlist.
+
+API: GET
+/products/category/{cat},
+route params for detail,
+query params for filters.
+
+/cart Cart summary, quantity
+
+adjust,
+subtotal/tax/shipping
+calc, proceed to
+checkout.
+
+Pinia cart store sync to
+localStorage.
+
+/wishlist Saved items list, move
+to cart/remove.
+
+Separate Pinia store,
+heart icon toggle.
+
+/checkout Address form, order
+review, Stripe payment
+form.
+
+Guard: auth required;
+Stripe Elements for card
+input.
+
+/profile (Nested:
+/profile/orders,
+/profile/wishlist)
+
+User info, order history
+(mock data), settings.
+
+Auth guard; persist fake
+orders post-checkout.
+
+/login & /register Auth forms
+
+(email/password), JWT
+mock.
+
+Router guard redirect on
+auth.
+
+* 404 page with
+back/home links.
+
+Catch-all route.
+
+Navigation Guards: Protect /checkout, /profile with beforeEnter or global
+beforeEach checking auth store.
+Technical Implementation Guide
+Routing Setup
+// src/router/index.js
+import { createRouter, createWebHistory } from 'vue-router'
+const routes = [
+{ path: '/', component: () => import('@/views/Home.vue') },
+{
+path: '/products',
+component: () => import('@/views/ProductsLayout.vue'),
+children: [
+{ path: '', component: () => import('@/views/ProductsList.vue') },
+{ path: ':id', name: 'ProductDetail', component: () =>
+import('@/views/ProductDetail.vue'), props: true }
+]
+
+},
+// ... more routes
+]
+export default createRouter({ history: createWebHistory(), routes })
+
+Integrate in main.js with app.use(router).
+State Management (Pinia Example)
+// stores/cart.js
+import { defineStore } from 'pinia'
+export const useCartStore = defineStore('cart', {
+state: () => ({ items: [] }),
+getters: { total: (state) => state.items.reduce((sum, item) => sum + item.price *
+item.qty, 0) },
+actions: {
+add(item) { /* logic */ },
+remove(id) { /* logic */ }
+}
+})
+
+Similar for wishlist/auth. Use useCartStore() in components.
+Payment Integration
+Use Stripe test keys. On checkout:
+• Create PaymentIntent via mock backend or direct.
+• Mount Stripe Elements for payment form.
+• confirmPayment() on submit, handle success/failure with router push to
+/order-success.
+API & Data
+
+• Products: axios.get('https://fakestoreapi.com/products'), categories from
+/products/categories.
+• Mock auth: localStorage token simulation.
+• Persist cart/wishlist/orders with watch on stores.
+Deliverables & Evaluation
+
+• GitHub repo with clean code (feature folders: views/, components/, stores/,
+composables/), branches for features.
+• Live demo link (deployed online).
+• Self-assessment: Challenges faced (e.g., state sync), improvements (e.g., add
+filters with URL queries).
+• Scoring: Functionality (40%), Code quality/best practices (30%), UI/UX
+(15%), docs (15%).
+Extend with bonuses: Admin dashboard (/admin), real-time cart (Pinia +
+broadcast channel), PWA install, i18n (English/Kinyarwanda). This builds on
+your Vue routing experience while adding e-commerce depth.
